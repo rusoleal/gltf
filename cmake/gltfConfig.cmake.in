@@ -1,5 +1,9 @@
 @PACKAGE_INIT@
 
+include(CMakeFindDependencyMacro)
+# vector_math types are in the public API (the version gltf was built with).
+find_dependency(vector_math @GLTF_VECTOR_MATH_VERSION@...<0.8 CONFIG)
+
 include("${CMAKE_CURRENT_LIST_DIR}/gltfTargets.cmake")
 
 check_required_components(gltf)

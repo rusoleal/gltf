@@ -2,6 +2,16 @@
 
 ## [Unreleased]
 
+## [0.13.1] - 2026-12-13
+
+### Fixed
+- **The installed package works.** `find_package(gltf CONFIG)` failed: the exported target needs `vector_math::vector_math`, but `gltfConfig.cmake` never looked for vector_math, and the install only copied its headers (not its library or package). It now looks for vector_math (the version gltf was built with, same minor), and a top-level build installs the vector_math it fetched with gltf.
+- **Same minor only.** The package version file was `SameMajorVersion`, so any 0.x matched; now `SameMinorVersion` (0.x minors may break the API).
+
+### Added
+- **`gltf::gltf`** alias in source builds too, the same name as from the package.
+- **An installed vector_math is used before fetching it** (`GLTF_USE_INSTALLED_DEPS`, on): the pinned version up to the next minor, excluded.
+
 ## [0.13.0] - 2026-11-26
 
 ### Added
