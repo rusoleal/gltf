@@ -48,7 +48,7 @@ set_target_properties(${PROJECT_NAME} PROPERTIES
     UNITY_BUILD ON
 )
 target_link_libraries(${PROJECT_NAME} PUBLIC
-    vector_math
+    vector_math::vector_math
 PRIVATE
     draco_static
     meshoptimizer
@@ -109,12 +109,6 @@ install(FILES "${PROJECT_BINARY_DIR}/gltf_config.h"
     DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
 )
 
-# vector_math headers (types appear in gltf public API)
-install(DIRECTORY "${extern_vector_math_SOURCE_DIR}/inc/"
-    DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
-    FILES_MATCHING PATTERN "*.hpp" PATTERN "*.h"
-)
-
 # CMake package config files
 install(EXPORT gltfTargets
     FILE gltfTargets.cmake
@@ -127,11 +121,13 @@ configure_package_config_file(
     "${CMAKE_CURRENT_BINARY_DIR}/gltfConfig.cmake"
     INSTALL_DESTINATION "${CMAKE_INSTALL_LIBDIR}/cmake/gltf"
 )
+add_library(gltf::gltf ALIAS gltf)
 
 write_basic_package_version_file(
     "${CMAKE_CURRENT_BINARY_DIR}/gltfConfigVersion.cmake"
     VERSION ${PROJECT_VERSION}
-    COMPATIBILITY SameMajorVersion
+    # 0.x: a minor release may break the API, so only the same minor matches.
+    COMPATIBILITY SameMinorVersion
 )
 
 install(FILES
