@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-C++ glTF 2.0 helper library for loading and parsing glTF 3D asset files (`.gltf` and `.glb` binary format). Namespace: `systems::leal::gltf`. C++17, outputs a shared library.
+C++ glTF 2.0 helper library for loading and parsing glTF 3D asset files (`.gltf` and `.glb` binary format). Namespace: `systems::leal::gltf`. C++17, outputs a shared library (static with `-DGLTF_SHARED=OFF`, and always on the web).
 
 ## Build Commands
 
