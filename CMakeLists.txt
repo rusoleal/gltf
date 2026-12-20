@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.22.1)
 
-project(gltf VERSION 0.13.1)
+project(gltf VERSION 0.14.0)
 
 include(CTest)
 
@@ -31,10 +31,15 @@ set(DRACO_BUILD_ENCODER OFF)
 include(dependencies/draco.cmake)
 include(dependencies/meshoptimizer.cmake)
 
-# Web: static, linked into the app's own .wasm. A SHARED library here is a
-# side module the page must fetch and load at runtime (emsdk 7 builds one;
-# older releases quietly built a static library).
-if(EMSCRIPTEN)
+# Shared (a library file next to the app) or static (linked into the app).
+# Shared by default on Android, macOS, iOS, Windows and Linux; an app that
+# links every library into its one binary sets GLTF_SHARED OFF, together with
+# the libraries that use gltf (campello_renderer's CAMPELLO_RENDERER_SHARED).
+# Web: always static, linked into the app's own .wasm. A SHARED library there
+# is a side module the page must fetch and load at runtime (emsdk 7 builds
+# one; older releases quietly built a static library).
+option(GLTF_SHARED "Build gltf as a shared library (OFF: static)" ON)
+if(EMSCRIPTEN OR NOT GLTF_SHARED)
     set(_gltf_library_type STATIC)
 else()
     set(_gltf_library_type SHARED)

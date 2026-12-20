@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+## [0.14.0] - 2026-12-20
+
+An app can link gltf statically, into its own binary.
+
+### Added
+- **`GLTF_SHARED`** (default `ON`, as before): `OFF` builds a static library instead of a shared one on Android, macOS, iOS, Windows and Linux (the web build was static already). For an app that links every library into its one binary, with the libraries that use gltf (campello_renderer's `CAMPELLO_RENDERER_SHARED`) static too: a static gltf inside a shared library would be a second copy. Checked on macOS: the tests pass against the static library.
+
 ## [0.13.1] - 2026-12-13
 
 ### Fixed
