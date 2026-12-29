@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+## [0.14.1] - 2026-12-29
+
+### Changed
+- **vector_math 0.8.0** (was 0.7.0): an installed one of 0.8 is accepted, 0.7 no longer. It only adds small linear solvers; gltf's API doesn't change.
+
 ## [0.14.0] - 2026-12-20
 
 An app can link gltf statically, into its own binary.
